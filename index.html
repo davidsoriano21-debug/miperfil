@@ -90,22 +90,6 @@
   .btn[hidden] { display: none; }
   .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
 
-  /* Estadísticas */
-  .stats {
-    margin-top: 20px;
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 12px;
-  }
-  .stat {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 16px;
-    text-align: center;
-  }
-  .stat strong { display: block; font-size: 26px; font-variant-numeric: tabular-nums; }
-  .stat span { font-size: 13px; color: var(--muted); }
 
   /* Secciones */
   section {
@@ -148,6 +132,18 @@
   .chips.small .chip { font-size: 12px; padding: 3px 10px; }
 
   /* Habilidades */
+  .levels { list-style: none; margin: 0; padding: 0; }
+  .levels li { display: grid; grid-template-columns: 250px 1fr 80px; align-items: center; gap: 14px; padding: 11px 0; border-top: 1px solid var(--border); }
+  .levels li:first-child { border-top: 0; }
+  .levels b { display: block; font-size: 15px; font-weight: 600; }
+  .levels span { display: block; font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+  .levels i { height: 10px; border-radius: 5px; --p: 0%;
+    background: linear-gradient(90deg, transparent calc(25% - 1.5px), var(--surface) 0 calc(25% + 1.5px), transparent 0 calc(50% - 1.5px), var(--surface) 0 calc(50% + 1.5px), transparent 0 calc(75% - 1.5px), var(--surface) 0 calc(75% + 1.5px), transparent 0),
+                linear-gradient(90deg, var(--accent) var(--p), var(--border) 0); }
+  .levels li[data-level="1"] i { --p: 25%; } .levels li[data-level="2"] i { --p: 50%; }
+  .levels li[data-level="3"] i { --p: 75%; } .levels li[data-level="4"] i { --p: 100%; }
+  .levels em { font-style: normal; font-size: 13px; color: var(--muted); text-align: right; }
+  .levels-scale { display: flex; justify-content: space-around; font-size: 12px; color: var(--muted); margin: 0 94px 4px 264px; }
   .chips { display: flex; flex-wrap: wrap; gap: 8px; }
   .chip {
     padding: 5px 12px;
@@ -243,8 +239,9 @@
     .avatar { margin: 0 auto; }
     .meta, .actions { justify-content: center; }
     .bio { margin-left: auto; margin-right: auto; }
-    .stats { grid-template-columns: repeat(2, 1fr); }
-    .stat strong { font-size: 22px; }
+    .levels li { grid-template-columns: 1fr 80px; row-gap: 8px; }
+    .levels li > div { grid-column: 1 / -1; }
+    .levels-scale { display: none; }
     .two { grid-template-columns: 1fr; }
     section { padding: 20px; }
   }
@@ -294,19 +291,11 @@
     </div>
   </header>
 
-  <!-- Estadísticas -->
-  <div class="stats">
-    <div class="stat"><strong>14</strong><span>años de experiencia</span></div>
-    <div class="stat"><strong>~300</strong><span>servidores administrados</span></div>
-    <div class="stat"><strong>−78%</strong><span>tiempo de creación de servidores</span></div>
-    <div class="stat"><strong>8</strong><span>cursos · 1 ruta completada</span></div>
-  </div>
-
   <!-- Acerca de mí -->
   <section>
     <h2>Acerca de mí</h2>
     <div class="about-text" id="about">
-      <p>Ingeniero de Infraestructura TI con experiencia práctica en administración, implementación, operación y optimización de plataformas tecnológicas en entornos empresariales. Especializado en administración de sistemas Linux y Windows Server, virtualización con VMware vCenter y ESXi, tecnologías de contenedores Docker y Kubernetes (K3s), gestión de servicios web mediante Nginx y administración de bases de datos SQL Server y Oracle.</p>
+      <p>Ingeniero de Infraestructura TI con <b>14 años de experiencia</b> en administración, implementación, operación y optimización de plataformas tecnológicas en entornos empresariales. Especializado en administración de sistemas Linux y Windows Server, virtualización con VMware vCenter y ESXi, tecnologías de contenedores Docker y Kubernetes (K3s), gestión de servicios web mediante Nginx y administración de bases de datos SQL Server y Oracle.</p>
       <p>Cuento con experiencia en automatización y administración de infraestructura mediante Bash, Python y Ansible, gestión de repositorios y procesos de despliegue con Git, GitLab, Azure DevOps y ArgoCD, así como conocimientos operativos en entornos de nube pública AWS, Microsoft Azure y Google Cloud Platform (GCP). Manejo herramientas de monitoreo y visualización como Grafana, administración de certificados SSL/TLS, configuración de seguridad perimetral, procesos de backup y restauración.</p>
       <p>Orientado a la disponibilidad, estabilidad, rendimiento y continuidad de los servicios tecnológicos, con experiencia en atención de incidentes críticos de nivel 3, análisis de causa raíz, gestión de SLA y KPI y aplicación de buenas prácticas ITIL. Complemento mi perfil con documentación técnica, estandarización de procedimientos, transferencia de conocimiento y mejora continua, aportando soluciones que optimizan la operación, fortalecen la infraestructura y contribuyen a la evolución tecnológica de las organizaciones.</p>
     </div>
@@ -389,34 +378,17 @@
   <!-- Habilidades -->
   <section>
     <h2>Habilidades</h2>
-    <div class="chips">
-      <span class="chip">Linux</span>
-      <span class="chip">Windows Server</span>
-      <span class="chip">VMware vCenter / ESXi</span>
-      <span class="chip">Docker</span>
-      <span class="chip">Kubernetes / K3s</span>
-      <span class="chip">AWS</span>
-      <span class="chip">Azure</span>
-      <span class="chip">GCP</span>
-      <span class="chip">Bash</span>
-      <span class="chip">Python</span>
-      <span class="chip">Ansible</span>
-      <span class="chip">Git / GitLab</span>
-      <span class="chip">Azure DevOps</span>
-      <span class="chip">ArgoCD</span>
-      <span class="chip">SQL Server</span>
-      <span class="chip">Oracle</span>
-      <span class="chip">Nginx</span>
-      <span class="chip">SSL/TLS</span>
-      <span class="chip">SFTP / VPN</span>
-      <span class="chip">Grafana</span>
-      <span class="chip">ITIL</span>
-      <span class="chip">SLA / KPI</span>
-      <span class="chip">Análisis de causa raíz</span>
-      <span class="chip">Gestión de proyectos</span>
-      <span class="chip">Metodologías ágiles</span>
-      <span class="chip">Claude AI</span>
-    </div>
+    <div class="levels-scale" aria-hidden="true"><span>Básico</span><span>Intermedio</span><span>Avanzado</span><span>Experto</span></div>
+    <ul class="levels">
+      <li data-level="4"><div><b>Sistemas y virtualización</b><span>Linux · Windows Server · VMware vCenter / ESXi</span></div><i></i><em>Experto</em></li>
+      <li data-level="4"><div><b>Operación y soporte nivel 3</b><span>ITIL · SLA / KPI · Análisis de causa raíz · Grafana</span></div><i></i><em>Experto</em></li>
+      <li data-level="3"><div><b>Contenedores</b><span>Docker · Kubernetes / K3s</span></div><i></i><em>Avanzado</em></li>
+      <li data-level="3"><div><b>Bases de datos y servicios</b><span>SQL Server · Oracle · Nginx · SSL/TLS · SFTP / VPN</span></div><i></i><em>Avanzado</em></li>
+      <li data-level="2"><div><b>Automatización y despliegue</b><span>Bash · Python · Ansible · Git / GitLab · Azure DevOps · ArgoCD</span></div><i></i><em>Intermedio</em></li>
+      <li data-level="2"><div><b>Nube pública</b><span>AWS · Azure · GCP</span></div><i></i><em>Intermedio</em></li>
+      <li data-level="2"><div><b>Gestión de proyectos ágiles</b><span>Alcance · Iteraciones · Seguimiento · Comunicación</span></div><i></i><em>Intermedio</em></li>
+      <li data-level="1"><div><b>Inteligencia artificial</b><span>Claude AI · Fundamentos de IA</span></div><i></i><em>Básico</em></li>
+    </ul>
   </section>
 
   <!-- Áreas de aprendizaje -->
