@@ -133,6 +133,19 @@
   .role b { font-weight: 600; }
   .timeline ul { margin: 8px 0 0 18px; color: var(--muted); font-size: 14px; }
   .timeline ul li { margin-top: 3px; }
+  .timeline b.win { color: var(--text); font-weight: 600; }
+
+  /* Proyectos */
+  .projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+  .project {
+    display: flex; flex-direction: column; gap: 10px;
+    padding: 16px; border-radius: 12px;
+    background: var(--surface-2); border: 1px solid var(--border);
+  }
+  .project-head h3 { font-size: 16px; }
+  .project p { font-size: 14px; color: var(--muted); flex: 1; }
+  .project .cert { font-size: 14px; font-weight: 600; }
+  .chips.small .chip { font-size: 12px; padding: 3px 10px; }
 
   /* Habilidades */
   .chips { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -249,7 +262,8 @@
       <p class="bio">
         Ingeniero de Infraestructura TI con experiencia práctica en administración, implementación
         y optimización de plataformas tecnológicas. 14 años de experiencia en soporte, análisis de sistemas
-        e infraestructura, con formación en gestión de proyectos y metodologías ágiles.
+        e infraestructura; administro cerca de 300 servidores en la nube y automatizo su operación.
+        Con formación en gestión de proyectos y metodologías ágiles.
       </p>
       <div class="meta">
         <span>📍 Ciudad de México, México</span>
@@ -283,9 +297,9 @@
   <!-- Estadísticas -->
   <div class="stats">
     <div class="stat"><strong>14</strong><span>años de experiencia</span></div>
-    <div class="stat"><strong>8</strong><span>cursos aprobados</span></div>
-    <div class="stat"><strong>1</strong><span>ruta completada</span></div>
-    <div class="stat"><strong>3</strong><span>certificaciones</span></div>
+    <div class="stat"><strong>~300</strong><span>servidores administrados</span></div>
+    <div class="stat"><strong>−78%</strong><span>tiempo de creación de servidores</span></div>
+    <div class="stat"><strong>8</strong><span>cursos · 1 ruta completada</span></div>
   </div>
 
   <!-- Acerca de mí -->
@@ -295,7 +309,6 @@
       <p>Ingeniero de Infraestructura TI con experiencia práctica en administración, implementación, operación y optimización de plataformas tecnológicas en entornos empresariales. Especializado en administración de sistemas Linux y Windows Server, virtualización con VMware vCenter y ESXi, tecnologías de contenedores Docker y Kubernetes (K3s), gestión de servicios web mediante Nginx y administración de bases de datos SQL Server y Oracle.</p>
       <p>Cuento con experiencia en automatización y administración de infraestructura mediante Bash, Python y Ansible, gestión de repositorios y procesos de despliegue con Git, GitLab, Azure DevOps y ArgoCD, así como conocimientos operativos en entornos de nube pública AWS, Microsoft Azure y Google Cloud Platform (GCP). Manejo herramientas de monitoreo y visualización como Grafana, administración de certificados SSL/TLS, configuración de seguridad perimetral, procesos de backup y restauración.</p>
       <p>Orientado a la disponibilidad, estabilidad, rendimiento y continuidad de los servicios tecnológicos, con experiencia en atención de incidentes críticos de nivel 3, análisis de causa raíz, gestión de SLA y KPI y aplicación de buenas prácticas ITIL. Complemento mi perfil con documentación técnica, estandarización de procedimientos, transferencia de conocimiento y mejora continua, aportando soluciones que optimizan la operación, fortalecen la infraestructura y contribuyen a la evolución tecnológica de las organizaciones.</p>
-      <p>Recientemente completé la ruta de Gestión de Proyectos y Metodologías Ágiles, lo que me permite planificar, priorizar y dar seguimiento a iniciativas de infraestructura con enfoque ágil: definición de alcance, organización del trabajo por iteraciones, coordinación con equipos multidisciplinarios y comunicación clara del avance a las partes interesadas.</p>
     </div>
     <button class="btn more" id="about-btn" type="button" aria-expanded="false" aria-controls="about">Leer más</button>
   </section>
@@ -309,11 +322,12 @@
         <p class="role"><b>Ingeniero de Infraestructura</b> <span class="sub">· oct. 2024 – nov. 2026</span></p>
         <p class="role"><b>Analista de Infraestructura</b> <span class="sub">· oct. 2023 – oct. 2024</span></p>
         <ul>
-          <li>Administración de servidores Linux y plataformas virtualizadas con VMware vCenter.</li>
+          <li><b class="win">Administré cerca de 300 servidores en la nube</b> y on-premise sobre Linux, Windows Server y VMware vCenter/ESXi.</li>
+          <li><b class="win">Automaticé la creación de servidores de prueba en K3s</b> mediante una aplicación propia: reduje el tiempo de aprovisionamiento de <b class="win">45 a 10–20 minutos</b> según el tamaño de la base de datos (hasta un 78 % menos).</li>
           <li>Despliegue y operación de contenedores con Docker y clústeres Kubernetes / K3s.</li>
           <li>Administración de SQL Server: respaldos (.bak), restauraciones y transferencia segura por SFTP/VPN.</li>
           <li>Configuración de servicios web y proxy inverso con Nginx.</li>
-          <li>Atención de tickets de infraestructura y automatización de tareas operativas recurrentes.</li>
+          <li>Atención de incidentes de nivel 3 con análisis de causa raíz y seguimiento de SLA; automatización de tareas operativas recurrentes.</li>
         </ul>
       </li>
       <li>
@@ -343,24 +357,65 @@
     </ul>
   </section>
 
+  <!-- Proyectos realizados -->
+  <section>
+    <h2>Proyectos realizados</h2>
+    <div class="projects">
+      <article class="project">
+        <div class="project-head">
+          <h3>📋 Gestión de Proyectos y Metodologías Ágiles</h3>
+          <span class="sub">Platzi · nov. 2026</span>
+        </div>
+        <p>Planificar, priorizar y dar seguimiento a iniciativas de infraestructura con enfoque ágil: definición de alcance, trabajo por iteraciones, coordinación con equipos multidisciplinarios y comunicación del avance a las partes interesadas.</p>
+        <div class="chips small">
+          <span class="chip">Alcance</span><span class="chip">Iteraciones</span><span class="chip">Seguimiento</span><span class="chip">Comunicación</span>
+        </div>
+        <a class="cert" href="https://platzi.com/p/asoriano118/ruta/30147-ruta/diploma/detalle/" target="_blank" rel="noopener">Ver certificado →</a>
+      </article>
+      <article class="project">
+        <div class="project-head">
+          <h3>🌐 Portafolio web profesional</h3>
+          <span class="sub">GitHub Pages · 2026</span>
+        </div>
+        <p>Diseño y publicación de este sitio: perfil, experiencia, filtro de cursos por área, enlaces a certificados y panel de contacto. Adaptable a celular y con modo claro u oscuro.</p>
+        <div class="chips small">
+          <span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span><span class="chip">GitHub Pages</span>
+        </div>
+        <a class="cert" href="https://github.com/davidsoriano21-debug/miperfil" target="_blank" rel="noopener">Ver código →</a>
+      </article>
+    </div>
+  </section>
+
   <!-- Habilidades -->
   <section>
     <h2>Habilidades</h2>
     <div class="chips">
       <span class="chip">Linux</span>
-      <span class="chip">VMware vCenter</span>
+      <span class="chip">Windows Server</span>
+      <span class="chip">VMware vCenter / ESXi</span>
       <span class="chip">Docker</span>
       <span class="chip">Kubernetes / K3s</span>
+      <span class="chip">AWS</span>
+      <span class="chip">Azure</span>
+      <span class="chip">GCP</span>
+      <span class="chip">Bash</span>
+      <span class="chip">Python</span>
+      <span class="chip">Ansible</span>
+      <span class="chip">Git / GitLab</span>
+      <span class="chip">Azure DevOps</span>
+      <span class="chip">ArgoCD</span>
       <span class="chip">SQL Server</span>
+      <span class="chip">Oracle</span>
       <span class="chip">Nginx</span>
+      <span class="chip">SSL/TLS</span>
       <span class="chip">SFTP / VPN</span>
-      <span class="chip">DevOps</span>
-      <span class="chip">IT Operations</span>
-      <span class="chip">Infraestructura cloud</span>
-      <span class="chip">Claude AI</span>
+      <span class="chip">Grafana</span>
+      <span class="chip">ITIL</span>
+      <span class="chip">SLA / KPI</span>
+      <span class="chip">Análisis de causa raíz</span>
       <span class="chip">Gestión de proyectos</span>
       <span class="chip">Metodologías ágiles</span>
-      <span class="chip">ITIL</span>
+      <span class="chip">Claude AI</span>
     </div>
   </section>
 
@@ -410,13 +465,15 @@
         <li>✅ K3s (Kubernetes ligero)</li>
         <li>✅ Microsoft</li>
         <li>✅ Claude (Anthropic)</li>
+        <li>✅ Ruta Gestión de Proyectos y Metodologías Ágiles · Platzi</li>
+        <li>✅ Docker: Fundamentos y Kubernetes · Platzi</li>
       </ul>
     </section>
     <section>
       <h2>Idiomas</h2>
       <ul class="plain">
         <li>Español: <span class="sub">nativo</span></li>
-        <li>Inglés: <span class="sub">básico (en formación A1)</span></li>
+        <li>Inglés: <span class="sub">básico (A2). Leo documentación técnica; en formación activa hacia B1/B2</span></li>
       </ul>
     </section>
   </div>
